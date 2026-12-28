@@ -1,0 +1,4 @@
+Panquehue Aventura: sitio web 3D
+
+Para verlo, abre index.html en el navegador (doble clic).
+La explicacion completa esta en README.md.

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panquehue Aventura</title>
+<meta name="claude:search" content="Sitio web 3D inmersivo de Panquehue Aventura, comunidad de bicicleta y trekking del valle del Aconcagua. Al bajar por la página, la cámara vuela por un valle de bajo polígono, del amanecer a la noche, y presenta al grupo y se detiene en seis paseos con su descripción. Incluye qué hacemos, otros lugares, consejos para salir y cómo sumarse. Página de inicio, landing page, scroll 3D.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Rokkitt:wght@700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="valle" aria-hidden="true"></canvas>
+
+<header>
+  <a class="marca" href="#inicio"><img src="logo.png" alt="" width="52" height="52"><span>Panquehue Aventura</span></a>
+  <nav aria-label="Principal">
+    <a class="fijo" href="#quienes-somos">Quiénes somos</a><a href="#palomar">Paseos</a><a href="#preparate">Prepárate</a>
+    <a class="ig" href="https://www.instagram.com/panquehueaventura/" aria-label="Instagram de Panquehue Aventura" title="Instagram"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a><a class="cta" href="#sumate">Súmate</a>
+  </nav>
+</header>
+
+<nav id="ruta" aria-label="Paradas del recorrido">
+  <a href="#inicio"><span>Inicio</span></a><a href="#quienes-somos"><span>Quiénes somos</span></a><a href="#palomar"><span>Palomar</span></a><a href="#humedales"><span>Humedales</span></a><a href="#el-chorro"><span>El Chorro</span></a><a href="#la-giganta"><span>La Giganta</span></a><a href="#catemu"><span>Catemu</span></a><a href="#cuesta-chagres"><span>Cuesta Chagres</span></a>
+</nav>
+
+<main>
+  <section class="parada hero" id="inicio">
+    <div>
+      <h1>Panquehue Aventura</h1>
+      <p>Bicicleta, trekking y naturaleza en el valle del Aconcagua. Baja por la página y recorre el valle con nosotros, desde el amanecer hasta la noche.</p>
+      <p class="botones"><a class="boton" href="#quienes-somos">Conócenos</a><a class="boton claro" href="#sumate">Quiero sumarme</a></p>
+      <p id="estado" role="status">Cargando el paisaje 3D…</p>
+    </div>
+  </section>
+
+  <section class="parada" id="quienes-somos"><article>
+    <h2>Quiénes somos</h2>
+    <p>Somos una agrupación de Panquehue, en el valle del Aconcagua. Organizamos salidas en bicicleta y a pie para descubrir los rincones de la comuna y sus alrededores.</p>
+    <p>Nos mueven el deporte, la vida sana y el cuidado del entorno. Ya cumplimos nuestro primer año, y lo celebramos con nuestros socios en Parque La Giganta.</p>
+    <p class="botones"><a class="boton" href="#palomar">Partir el recorrido</a></p>
+  </article></section>
+
+  <section class="parada" id="palomar"><article>
+    <p class="tipo">En bicicleta</p>
+    <h2>Interior de Palomar</h2>
+    <p>Una cicletada entre campos y cerros hacia el interior de Palomar, a ritmo de grupo.</p>
+    <blockquote>«Es una actividad muy bonita. Siempre será un placer disfrutar en grupo.»</blockquote>
+  </article></section>
+
+  <section class="parada" id="humedales"><article>
+    <p class="tipo">En bicicleta</p>
+    <h2>Humedales y río Aconcagua</h2>
+    <p>El río Aconcagua marca el borde nororiental de la comuna. Pedaleamos cerca de sus humedales, donde el agua atrae a las aves.</p>
+    <p>El nombre lo cuenta todo: Panquehue viene del mapudungun y significa «lugar de pangues», una planta de hojas enormes que crece en suelo húmedo.</p>
+  </article></section>
+
+  <section class="parada" id="el-chorro"><article>
+    <p class="tipo">Trekking</p>
+    <h2>El Chorro</h2>
+    <p>Una caminata para desconectar de la rutina y conectar con la naturaleza.</p>
+    <blockquote>«Entre senderos, paisajes y buena compañía. Cada paso valió la pena.»</blockquote>
+  </article></section>
+
+  <section class="parada" id="la-giganta"><article>
+    <p class="tipo">Trekking</p>
+    <h2>Parque La Giganta</h2>
+    <p>Aquí celebramos nuestro primer aniversario, caminando el sendero La Chiricoca. El parque lleva el nombre del cerro que lo corona.</p>
+    <dl>
+      <div><dt>Cumbre</dt><dd>1.548 m</dd></div>
+      <div><dt>Desnivel</dt><dd>940 m</dd></div>
+      <div><dt>Subida</dt><dd>3 a 4 h</dd></div>
+    </dl>
+    <p class="nota">Datos de la ruta a la cumbre, según Andeshandbook.</p>
+  </article></section>
+
+  <section class="parada" id="catemu"><article>
+    <p class="tipo">En bicicleta</p>
+    <h2>Puente colgante de Catemu</h2>
+    <p>También salimos de la comuna. Esta ruta nos lleva a la vecina Catemu, a cruzar su puente colgante.</p>
+    <blockquote>«Cada ruta es una nueva aventura, cada kilómetro una historia por compartir.»</blockquote>
+  </article></section>
+
+  <section class="parada" id="cuesta-chagres"><article>
+    <p class="tipo">Atardecer y noche</p>
+    <h2>Cuesta Chagres</h2>
+    <p>Subimos a ver caer el sol sobre el valle y nos quedamos hasta que aparecen las estrellas. Si vas de noche, lleva luces y una capa de abrigo.</p>
+  </article></section>
+
+  <div class="noche" aria-hidden="true"></div>
+
+  <section class="banda crema" id="que-hacemos">
+    <div class="ancho dos arriba">
+      <div>
+        <h2>Qué hacemos</h2>
+        <p class="lead">Salimos en grupo, a pie y en bicicleta, dentro y fuera de la comuna. Y entre salida y salida, también celebramos.</p>
+        <blockquote>«Cada aventura nos motiva a seguir creando espacios para disfrutar y descubrir los rincones de nuestra comuna.»</blockquote>
+        <p class="nota">De nuestras publicaciones en Instagram.</p>
+      </div>
+      <dl class="hacemos">
+        <div><dt>Cicletadas</dt><dd>Pedaleamos por caminos de campo, humedales y cuestas de Panquehue, y llegamos hasta comunas vecinas como Catemu.</dd></div>
+        <div><dt>Trekking</dt><dd>Caminamos por senderos y cerros de la zona, como El Chorro y Parque La Giganta.</dd></div>
+        <div><dt>Paseos y encuentros</dt><dd>Vemos atardeceres en Cuesta Chagres, viajamos a la costa y compartimos juegos, baile y muchas risas.</dd></div>
+      </dl>
+    </div>
+    <div class="ancho fotos">
+      <figure class="alta"><img src="fotos/cascada.jpg" alt="Cascada entre rocas y arbustos" loading="lazy"><figcaption>Agua entre las rocas</figcaption></figure>
+      <figure><img src="fotos/alamos.jpg" alt="Álamos en un campo con cerros al fondo" loading="lazy"><figcaption>Álamos del valle</figcaption></figure>
+      <figure class="alta"><img src="fotos/otono.jpg" alt="Ciclistas a lo lejos en un camino de tierra con árboles de otoño" loading="lazy"><figcaption>Pedaleo de otoño</figcaption></figure>
+      <figure><img src="fotos/laguna.jpg" alt="Laguna rodeada de vegetación" loading="lazy"><figcaption>Laguna escondida</figcaption></figure>
+      <figure><img src="fotos/sendero.jpg" alt="Grupo de espaldas caminando en fila hacia los cerros" loading="lazy"><figcaption>En fila al cerro</figcaption></figure>
+      <figure><img src="fotos/flores.jpg" alt="Flores silvestres moradas" loading="lazy"><figcaption>Flores del camino</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="banda verde" id="otros">
+    <div class="ancho dos">
+      <div>
+        <h2>Otros rincones que hemos recorrido</h2>
+        <p>El valle da para muchas salidas. Algunas quedan a la vuelta de la esquina y otras llegan hasta el mar.</p>
+        <dl class="lugares">
+          <div><dt>Viña Errázuriz</dt><dd>Viña histórica de Panquehue, fundada en 1870.</dd></div>
+          <div><dt>Parque Puquén, Los Molles</dt><dd>Acantilados, fósiles y un géiser marino en la costa de La Ligua.</dd></div>
+        </dl>
+      </div>
+      <ul class="letrero" aria-label="Lugares visitados">
+        <li>Viña Errázuriz</li><li>Los Corrales</li><li>Santa Margarita</li><li>La Redonda</li><li>Parque Puquén</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="banda crema" id="preparate">
+    <div class="ancho">
+      <h2>Antes de salir</h2>
+      <div class="tres">
+        <div><h3>En bicicleta</h3><ul><li>Casco siempre, y luces si volvemos tarde.</li><li>Cámara de repuesto y bombín.</li><li>Frenos y presión revisados en casa.</li></ul></div>
+        <div><h3>En el cerro</h3><ul><li>Unos 2 litros de agua por persona para subir La Giganta.</li><li>Zapatos con buen agarre, gorro y bloqueador.</li><li>Guantes para los tramos con cuerda cerca de la cumbre.</li></ul></div>
+        <div><h3>Con el entorno</h3><ul><li>Toda la basura vuelve contigo.</li><li>Quédate en los senderos marcados.</li><li>No hagas fuego y respeta a los animales.</li></ul></div>
+      </div>
+      <div class="ficha">
+        <h3>Visitar Parque La Giganta</h3>
+        <dl>
+          <div><dt>Temporada</dt><dd>De marzo a diciembre, todos los días de 8:00 a 18:00, con último ingreso a las 16:00. En verano cierra, salvo caminatas nocturnas guiadas.</dd></div>
+          <div><dt>Entrada</dt><dd>$4.500 adultos. $4.000 de 6 a 17 años y mayores de 65. Gratis para menores de 6. Se compra en línea.</dd></div>
+          <div><dt>Cómo llegar</dt><dd>Ruta CH-60, km 27, sector El Peñón. Hay microbuses desde el terminal de San Felipe.</dd></div>
+        </dl>
+        <p class="nota">Información del parque consultada en diciembre de 2026. <a href="https://parquelagiganta.cl/pages/informacion-visitantes">Confirma en parquelagiganta.cl</a> antes de ir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda naranja" id="sumate">
+    <div class="ancho">
+      <h2>La próxima salida es contigo</h2>
+      <p>Avisamos las salidas en Instagram. El perfil es privado, así que envía una solicitud para seguirnos y escríbenos por mensaje.</p>
+      <p><a class="boton oscuro" href="https://www.instagram.com/panquehueaventura/">Seguir a @panquehueaventura</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <a class="marca" href="#inicio"><img src="logo.png" alt="" width="52" height="52"><span>Panquehue Aventura</span></a>
+    <p>Panquehue, Región de Valparaíso, Chile. El paisaje 3D es una interpretación del valle, no un mapa.</p>
+  </div>
+</footer>
+<script src="three.min.js"></script>
+<script src="valle.js"></script>
+</body>
+</html>
