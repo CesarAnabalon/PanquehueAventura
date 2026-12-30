@@ -22,6 +22,8 @@ header nav{display:flex;align-items:center;gap:4px}
 header nav a{text-decoration:none;padding:11px 12px;font-weight:600}
 header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .ig{display:grid;place-items:center;width:44px;height:44px;padding:0!important}.ig:hover{color:#ffb163}
+#musica{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}#musica:hover{color:#ffb163}
+#musica[aria-pressed=true]{background:var(--crema);color:var(--verde)}#musica[aria-pressed=true] .raya{display:none}
 header .cta{background:var(--naranja);color:#1b1206;border-radius:8px;margin-left:6px}
 
 #ruta{position:fixed;z-index:4;right:max(8px,1.6vw);top:50%;transform:translateY(-50%);display:grid;transition:opacity .3s}
@@ -81,9 +83,9 @@ footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;align-it
   header nav a:not(.cta,.ig,.fijo){display:none}
   .parada:not(.hero){align-items:flex-end;padding-bottom:22px}
   .parada article{width:min(520px,100%);padding:20px 20px 22px}
-  #ruta{top:34%}#ruta a{height:34px}#ruta span{display:none}
+  #ruta{top:30%}#ruta a{height:34px}#ruta span{display:none}
   .dos,.tres,.ficha dl{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:600px){header .marca span{display:none}header nav a{white-space:nowrap}}
-@media(max-width:400px){.parada dd{font-size:24px}}
+@media(max-width:600px){header .marca span{display:none}header nav{gap:0}header nav a{white-space:nowrap}header .fijo{padding-inline:6px}.marca img{width:46px;height:46px}}
+@media(max-width:400px){header{padding-inline:10px;gap:4px}header nav a{font-size:16px}header .cta{padding-inline:9px;margin-left:2px}.ig,#musica{width:40px}.parada dd{font-size:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#valle{transition:none}}

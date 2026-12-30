@@ -17,6 +17,8 @@ Se necesita internet para las letras de Google Fonts; sin conexión se usan letr
 | `index.html` | Textos, secciones y enlaces |
 | `estilo.css` | Colores, letras y adaptación a celular |
 | `valle.js` | Escena 3D: terreno, ciclistas, cámara y hora del día |
+| `musica.js` | Botones para poner y silenciar la música |
+| `musica.mp3` | Música de fondo (1:37, se repite) |
 | `three.min.js` | Librería three.js 0.149 (licencia MIT). No se edita |
 | `logo.png` | Logo, sacado de Instagram en baja resolución |
 | `fotos/` | Fotos de la sección "Qué hacemos" |
@@ -37,6 +39,7 @@ Se necesita internet para las letras de Google Fonts; sin conexión se usan letr
 - **Un texto:** búscalo en `index.html` y edítalo ahí.
 - **Una foto:** reemplaza el archivo en `fotos/` con el mismo nombre. Si muestra otra cosa, cambia también su `alt` y su `figcaption` en `index.html`. Conviene que mida unos 1000 px en su lado mayor.
 - **El logo:** reemplaza `logo.png` por una imagen cuadrada con fondo transparente.
+- **La música:** reemplaza `musica.mp3` por otro archivo con el mismo nombre. Usa solo música con permiso. El volumen es `VOLUMEN`, al inicio de `musica.js`. La música parte al tocar un botón porque los navegadores no dejan que suene sola.
 - **Los colores:** están al inicio de `estilo.css`, en `--verde`, `--verde2`, `--crema` y `--naranja`. Algunos tonos secundarios están escritos directamente más abajo.
 - **La cámara o la hora del día de una parada:** edita su línea en la lista `G` de `valle.js`. Cada línea indica, en orden: posición de la cámara, punto al que mira, posición de los ciclistas en el camino, colores del cielo y de la luz, intensidades, y dirección de la luz y del sol.
 
@@ -65,6 +68,7 @@ Sube la carpeta completa a un hosting de sitios estáticos, como Netlify o GitHu
 
 ## Fuentes
 
+- Música: tema original creado por computador para este sitio, con guitarra, flauta, río y pájaros sintetizados. No usa grabaciones ni canciones de terceros
 - Textos, frases y fotos: publicaciones de [@panquehueaventura](https://www.instagram.com/panquehueaventura/)
 - Parque La Giganta: [parquelagiganta.cl](https://parquelagiganta.cl/pages/informacion-visitantes)
 - Ruta a la cumbre: [Andeshandbook](https://www.andeshandbook.org/montanismo/ruta/1633/la_giganta_via_parque_la_giganta)
