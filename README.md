@@ -8,7 +8,7 @@ Al bajar por la página, la cámara vuela por un valle 3D siguiendo a un grupo d
 
 Abre `index.html` con doble clic. No hay nada que instalar ni compilar.
 
-Se necesita internet para las letras de Google Fonts; sin conexión se usan letras del sistema. Si el navegador no puede mostrar 3D, los textos se leen igual.
+Se necesita internet para las letras de Google Fonts; sin conexión se usan letras del sistema. Si el navegador no puede mostrar 3D, el recorrido se ve en imágenes. Suele arreglarse activando la aceleración por hardware (en Chrome: Configuración, Sistema) y reiniciando el navegador.
 
 ## Archivos
 
@@ -22,6 +22,7 @@ Se necesita internet para las letras de Google Fonts; sin conexión se usan letr
 | `three.min.js` | Librería three.js 0.149 (licencia MIT). No se edita |
 | `logo.png` | Logo, sacado de Instagram en baja resolución |
 | `fotos/` | Fotos de la sección "Qué hacemos" |
+| `vistas/` | Imágenes del recorrido (0 a 8, en orden) para navegadores que no pueden mostrar 3D |
 | `LEEME.txt` | Remite a este archivo |
 
 ## Orden de la página
@@ -50,6 +51,8 @@ Las paradas de `index.html`, los puntos del menú lateral y las líneas de `G` v
 1. En `index.html`, la `<section class="parada">`.
 2. En `index.html`, su enlace dentro de `<nav id="ruta">`.
 3. En `valle.js`, su línea en `G`. La última línea es la noche y no tiene sección propia.
+
+Agrega o quita también su imagen en `vistas/`, renumera las demás y ajusta el `9` de `usarVistas()`.
 
 Después ajusta en `valle.js` los números que dependen de la cantidad de paradas: el `7` de `marcar()`, y en `dibujar()` los `paso(7, 8, p)`, `paso(7, 7.8, p)` y `p > 5.5`.
 

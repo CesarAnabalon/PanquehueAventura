@@ -1,7 +1,8 @@
 // Panquehue Aventura: valle 3D recorrido con el scroll.
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const canvas = $('#valle'), estado = $('#estado');
+let canvas = $('#valle');
+const estado = $('#estado');
 const paradas = $$('.parada'), enlaces = $$('#ruta a');
 const quieto = matchMedia('(prefers-reduced-motion:reduce)');
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -24,18 +25,53 @@ function avance() {
 function marcar() {
   const p = avance(), n = Math.min(Math.round(p), 7);
   enlaces.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
+  if (vistas) mostrarVista(p);
   $('#ruta').classList.toggle('fuera', (innerWidth <= 820 && n === 0) || $('#que-hacemos').getBoundingClientRect().top < innerHeight * .75);
 }
+// ---------- Respaldo: si no hay 3D, el mismo recorrido en imágenes ----------
+let vistas = null;
+function usarVistas() {
+  if (vistas) return;
+  const caja = document.createElement('div'); caja.id = 'vistas'; caja.setAttribute('aria-hidden', 'true');
+  vistas = Array.from({ length: 9 }, () => caja.appendChild(new Image()));
+  canvas.after(caja); mostrarVista(avance());
+}
+function quitarVistas() { if (vistas) { vistas = null; $('#vistas').remove(); } }
+function mostrarVista(p) {
+  const n = Math.round(p);
+  vistas.forEach((v, i) => { if (Math.abs(i - n) < 2 && !v.src) v.src = `vistas/${i}.jpg`; v.classList.toggle('activa', i === n); });
+}
+
 medir(); marcar();
 addEventListener('scroll', marcar, { passive: true });
 new ResizeObserver(() => { medir(); marcar(); }).observe(document.body);
 
-try { iniciar(); } catch (e) { console.error(e); estado.textContent = 'Tu navegador no pudo mostrar el paisaje 3D, pero puedes leer todos los paseos.'; }
+const ESPERAS = [800, 2500, 6000]; // la tarjeta gráfica puede tardar en volver a responder
+function arrancar(intento) {
+  try { iniciar(); quitarVistas(); estado.textContent = ''; }
+  catch (e) {
+    console.error(e); usarVistas();
+    const nuevo = canvas.cloneNode(); nuevo.className = ''; canvas.replaceWith(nuevo); canvas = nuevo;
+    if (e.sinWebGL && intento < ESPERAS.length) { estado.textContent = 'Cargando el paisaje 3D…'; setTimeout(arrancar, ESPERAS[intento], intento + 1); }
+    else estado.textContent = 'Este navegador no pudo partir el 3D, así que verás el recorrido en imágenes. Para verlo en 3D, activa la aceleración por hardware en la configuración del navegador.';
+  }
+}
+function crearRenderer() { // de mejor a más liviano
+  let error;
+  for (const o of [{ antialias: true, powerPreference: 'high-performance' }, { antialias: true }, { antialias: false, powerPreference: 'low-power', precision: 'mediump' }]) {
+    try { return new THREE.WebGLRenderer({ canvas, ...o }); } catch (e) { error = e; }
+  }
+  error.sinWebGL = true; throw error;
+}
+arrancar(0);
 
 function iniciar() {
 THREE.ColorManagement.enabled = true; THREE.ColorManagement.legacyMode = false;
+let perdido = false;
 const T = THREE, chico = Math.min(innerWidth, innerHeight) < 600;
-const R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const R = crearRenderer();
+canvas.addEventListener('webglcontextlost', () => { perdido = true; usarVistas(); });
+canvas.addEventListener('webglcontextrestored', () => { perdido = false; quitarVistas(); });
 let dpr = Math.min(devicePixelRatio || 1, chico ? 1.6 : 1.75);
 R.outputEncoding = T.sRGBEncoding;
 R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
@@ -332,14 +368,14 @@ function dibujar(t, dt) {
 }
 function cuadro(ms) {
   requestAnimationFrame(cuadro);
-  if ($('#que-hacemos').getBoundingClientRect().top < -10) { ult = ms; return; } // el valle ya no se ve
+  if ($('#que-hacemos').getBoundingClientRect().top < -10 || perdido) { ult = ms; return; } // el valle ya no se ve
   const dt = Math.min((ms - ult) / 1000, .1); ult = ms;
   // si el equipo va justo, baja la resolución
   lento = dt > .032 ? lento + 1 : Math.max(0, lento - 1); if (lento > 45 && dpr > .8) { dpr = Math.max(.75, dpr * .8); lento = 0; ajustar(); }
   dibujar(ms / 1000, dt);
 }
 ajustar(); new ResizeObserver(ajustar).observe(canvas);
-dibujar(0, 0); canvas.classList.add('listo'); estado.textContent = '';
+dibujar(0, 0); canvas.classList.add('listo');
 requestAnimationFrame(cuadro);
 }
 }
